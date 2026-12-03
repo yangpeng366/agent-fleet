@@ -1,0 +1,19 @@
+[Unit]
+Description=fleetd agentd (Codex 会话代理)
+After=network-online.target
+
+[Service]
+Type=simple
+Environment=HOME=/home/yp
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+# token 不写在 unit 里：从 EnvironmentFile 读（该文件不入库）
+EnvironmentFile=-/home/yp/.fleetd.env
+WorkingDirectory=/home/yp/agent-fleet
+ExecStart=/usr/bin/python3 /home/yp/agent-fleet/agentd.py --host-name x240 --bind 100.75.42.122 --port 8790 --sessions-root /home/yp/.codex/sessions --codex-bin /home/yp/.nvm/versions/node/v24.18.0/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex --token ${FLEET_TOKEN} --state-dir /home/yp/.fleetd --allow-root /home/yp/apps --allow-root /home/yp/arm-work --allow-root /home/yp/scripts --allow-root /home/yp/agent-fleet
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/yp/agent-fleet/logs/agentd.log
+StandardError=append:/home/yp/agent-fleet/logs/agentd.err
+
+[Install]
+WantedBy=default.target

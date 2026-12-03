@@ -1,0 +1,12 @@
+{
+  "fleet_token": "CHANGE_ME_32位十六进制随机串",
+  "bind": "0.0.0.0",
+  "port": 8791,
+  "poll_seconds": 20,
+  "panel_url": "http://<你的tailnet-IP>:8791/",
+  "feishu_open_id": "ou_xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "hosts": [
+    { "name": "主力机", "alias": "main", "url": "http://127.0.0.1:8790", "compact": "1", "timeout": 30, "retries": 1 },
+    { "name": "x240", "alias": "x240", "url": "http://100.x.x.x:8790", "compact": "2", "limit": 10, "timeout": 40, "retries": 2 }
+  ]
+}

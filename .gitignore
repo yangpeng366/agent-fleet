@@ -1,0 +1,21 @@
+# 真配置（含 token / open_id）不入库
+hosts.json
+hosts.local.json
+.env
+*.env
+.fleetd.env
+
+# 运行产物
+logs/
+state/
+.tmp/
+scratch/
+__pycache__/
+*.pyc
+*.pyo
+
+# 编辑器/系统
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
